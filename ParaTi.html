@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=0" />
+  <title>Para Ti ❤️</title>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #ff5f9e, #ffb3d1);
+      --paper: #fffbff;
+      --ink: #3d0a16;
+      --petal: #ff2d55;
+      --petal-dark: #b91d3b;
+      --stem: #2d6a4f;
+      --leaf: #52b788;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Segoe UI', sans-serif;
+      background: var(--bg-gradient);
+      overflow: hidden;
+    }
+
+    .card {
+      width: min(900px, 92vw);
+      height: min(600px, 90vh);
+      background: var(--paper);
+      border-radius: 35px;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+      position: relative;
+      display: flex;
+      overflow: hidden;
+    }
+
+    @media (max-width: 768px) {
+      .card { flex-direction: column; height: 95vh; padding-bottom: 20px; }
+    }
+
+    /* --- BOTÓN DE INICIO --- */
+    .overlay {
+      position: absolute; inset: 0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      transition: opacity 0.6s ease;
+    }
+    .overlay.hidden { opacity: 0; pointer-events: none; }
+
+    .heart-box {
+      width: 100px; height: 100px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; background: none; border: none;
+    }
+    .main-heart {
+      width: 50px; height: 50px;
+      background: var(--petal);
+      transform: rotate(45deg);
+      position: relative;
+      animation: heartbeat 1.2s infinite;
+    }
+    .main-heart::before, .main-heart::after {
+      content: ""; position: absolute;
+      width: 50px; height: 50px;
+      background: inherit; border-radius: 50%;
+    }
+    .main-heart::before { left: -25px; top: 0; }
+    .main-heart::after { left: 0; top: -25px; }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: rotate(45deg) scale(1); }
+      50% { transform: rotate(45deg) scale(1.15); }
+    }
+
+    /* --- LADO IZQUIERDO: TEXTO Y BOTONES --- */
+    .left {
+      flex: 1.2; padding: 40px;
+      display: flex; flex-direction: column; justify-content: center;
+      z-index: 10;
+    }
+    .title {
+      font-size: clamp(1.6rem, 4vw, 2.5rem);
+      color: var(--ink); font-weight: 900;
+      margin: 0; opacity: 0; transform: translateY(20px);
+    }
+    .msg { color: #8a4a5a; font-size: 1.05rem; margin-top: 15px; opacity: 0; line-height: 1.4; }
+    
+    .buttons {
+      margin-top: 30px;
+      display: flex;
+      gap: 15px;
+      opacity: 0;
+    }
+    .play .buttons { opacity: 1; transition: 1s 2.5s; }
+
+    .btn-si {
+      padding: 12px 25px;
+      background: var(--petal);
+      color: white; border: none;
+      border-radius: 50px; font-weight: bold;
+      cursor: pointer; box-shadow: 0 4px 15px rgba(255, 45, 85, 0.3);
+      transition: transform 0.2s;
+    }
+    .btn-si:hover { transform: scale(1.1); }
+
+    .btn-no {
+      padding: 12px 25px;
+      background: #eee;
+      color: #666; border: none;
+      border-radius: 50px; font-weight: bold;
+      position: relative; transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    /* --- LADO DERECHO: FLOR --- */
+    .right {
+      flex: 0.8; position: relative;
+      display: flex; align-items: flex-end; justify-content: center;
+      padding-bottom: 50px;
+    }
+    .stem {
+      width: 10px; height: 0;
+      background: linear-gradient(to top, var(--stem), var(--leaf));
+      border-radius: 10px; position: relative;
+      transition: height 1.5s ease-out;
+    }
+    .leaf-style {
+      position: absolute; width: 60px; height: 30px;
+      background: var(--leaf);
+      border-radius: 0 50px 0 50px;
+      opacity: 0; transition: 0.8s 1s;
+    }
+    .leaf-style.l1 { left: -55px; top: 150px; transform: rotate(-20deg); }
+    .leaf-style.l2 { right: -55px; top: 80px; transform: rotate(140deg); }
+
+    .flower-head {
+      position: absolute; top: -30px; left: 50%;
+      transform: translateX(-50%) scale(0);
+      transition: transform 1s 1.2s cubic-bezier(0.17, 0.67, 0.43, 1.49);
+    }
+    .petal {
+      position: absolute; width: 80px; height: 110px;
+      background: radial-gradient(circle at bottom, var(--petal), var(--petal-dark));
+      border-radius: 50% 50% 20% 20%;
+      transform-origin: bottom center;
+      top: -110px; left: -40px;
+    }
+
+    /* --- ANIMACIONES DE ESTADO --- */
+    .play .title { opacity: 1; transform: translateY(0); transition: 0.8s 0.3s; }
+    .play .msg { opacity: 1; transition: 1s 1.5s; }
+    .play .stem { height: 240px; }
+    .play .leaf-style { opacity: 1; }
+    .play .flower-head { transform: translateX(-50%) scale(1); }
+
+    .h-drop {
+      position: fixed; top: -50px; pointer-events: none;
+      z-index: 200; animation: fall linear forwards;
+    }
+    @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="card">
+    <div class="overlay" id="overlay">
+      <h2 style="color:var(--ink); margin-bottom:10px;">Para alguien especial...</h2>
+      <button class="heart-box" onclick="init()">
+        <div class="main-heart"></div>
+      </button>
+      <p style="color: #666; font-size: 0.9rem;">Haz click</p>
+    </div>
+
+    <div class="left">
+      <div style="color: var(--petal); font-weight: bold; font-size: 0.8rem; letter-spacing: 2px; margin-bottom:10px;">SAN VALENTÍN 2026</div>
+      <h1 class="title">¿Quieres ser mi San Valentín? ❤️</h1>
+      <p class="msg" id="typewriter">
+        Plan de hoy: visitar el <b>parque Aztlán 🎡</b> y después un <b>picnic nocturno</b> ✨<br><br>
+        ¿Te gustaría acompañarme?
+      </p>
+      
+      <div class="buttons">
+        <button class="btn-si" onclick="aceptar()">¡Sí, quiero! 😍</button>
+        <button class="btn-no" id="btnNo" onmouseover="moverBoton(this)" onclick="moverBoton(this)">No quiero 😢</button>
+      </div>
+    </div>
+
+    <div class="right">
+      <div class="stem" id="stem">
+        <div class="leaf-style l1"></div>
+        <div class="leaf-style l2"></div>
+        <div class="flower-head">
+          <div class="petal" style="transform: rotate(0deg)"></div>
+          <div class="petal" style="transform: rotate(72deg)"></div>
+          <div class="petal" style="transform: rotate(144deg)"></div>
+          <div class="petal" style="transform: rotate(216deg)"></div>
+          <div class="petal" style="transform: rotate(288deg)"></div>
+          <div style="position:absolute; width:40px; height:40px; background:#ffca3a; border-radius:50%; top:-20px; left:-20px; box-shadow: 0 0 15px #ff922b;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function init() {
+      document.getElementById('overlay').classList.add('hidden');
+      document.getElementById('card').classList.add('play');
+      setInterval(createHeart, 300);
+    }
+
+    function moverBoton(btn) {
+      // Hace que el botón "No" se mueva a una posición aleatoria
+      const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+      const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+      
+      btn.style.position = "fixed";
+      btn.style.left = x + "px";
+      btn.style.top = y + "px";
+      btn.style.zIndex = "999";
+    }
+
+    function aceptar() {
+      alert("¡Siii! Sabía que dirías que sí ❤️");
+      // Explosión masiva de corazones
+      for(let i=0; i<30; i++) setTimeout(createHeart, i*50);
+    }
+
+    function createHeart() {
+      const h = document.createElement('div');
+      const symbols = ['❤️', '💖', '✨', '🎡', '🌸'];
+      h.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+      h.className = 'h-drop';
+      h.style.left = Math.random() * 100 + 'vw';
+      const duration = Math.random() * 3 + 4;
+      h.style.animationDuration = duration + 's';
+      h.style.fontSize = Math.random() * 20 + 20 + 'px';
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), duration * 1000);
+    }
+  </script>
+</body>
+</html>
